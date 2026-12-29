@@ -1,3 +1,5 @@
+[![DOI](https://zenodo.org/badge/github/1517194696.svg)](https://doi.org/10.5281/zenodo.25769064)
+
 # HyPE
 Hypergeometric Protein domain Enrichment
 
