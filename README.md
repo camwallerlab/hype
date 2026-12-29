@@ -19,7 +19,7 @@ The use of protein domains offers some advantages over the use of gene ontologie
 - Protein domains do not depend on hierarchical classification schemes
 - Protein domains are agnostic to the taxonomy and curation-level of a given organism
 
-# Principle
+## Principle
 
 Let's suppose the following scenario
 - 1000 proteins were detected in an mass-spectrometry experiment
@@ -43,7 +43,7 @@ HyPE calculates a 95%-confidence interval of finding at random that domain in th
 
 Since the domain was found 10 times in the sampled set (50 proteins), it is clear that the domain is over-represented, the associated p-value for that over-representation is 7.25×10<sup>-8</sup> using the survival function for finding at least 10 occurrences of the domain.
 
-# Multiple test correction and FDR
+## Multiple test correction and FDR
 
 Since there will be hundreds if not thousands of conserved domains in the proteome, HyPE performs an independent hypergeometric test for each of them, then collects the p-values and performs a Benjamini/Hochberg correction for false discovery rate returning q-values to filter statistically significant overrepresented domains.
 
@@ -106,17 +106,7 @@ HyPE is rather simple to use, here is a summary of the available options
 > |  45000|          232| 1.63E-03|3.60E-02|[11, 26]|5.487E-40|2.401E-36|[25, 47]|
 > |  29997|          232| 2.26E-03|4.38E-02|[11, 26]|7.786E-41|3.486E-37|[24, 45]|
 
-## Test run
-
-If you have all the dependencies installed, you should be able to run hype with the files provided in the [example](example) file
-
-```bash
-hype.py \
-  --tsv_file example.ipr.tsv \
-  --bg_gene_list example.full.idlist \
-  --sub_gene_list example.set.idlist \
-  --out_file example.hype.tsv
-```
+# Setup
 
 ## Requirements
 
@@ -132,4 +122,16 @@ Clone the repository and put the hype directory in your `${PATH}` variable, chan
 
 ```bash
 chmod 775 hype.py
+```
+
+## Test run
+
+If you have all the dependencies installed, you should be able to run hype with the files provided in the [example](example) file
+
+```bash
+hype.py \
+  --tsv_file example.ipr.tsv \
+  --bg_gene_list example.full.idlist \
+  --sub_gene_list example.set.idlist \
+  --out_file example.hype.tsv
 ```
